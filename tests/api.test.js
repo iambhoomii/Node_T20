@@ -2,6 +2,9 @@ const request = require("supertest");
 const app = require("../server");
 
 require("dotenv").config();
+if (!process.env.API_KEY) {
+    throw new Error("API_KEY environment variable is not set");
+}
 
 describe("Task20 API Integration Tests", () => {
 
